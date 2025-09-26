@@ -53,6 +53,7 @@ function setup() {
     document.getElementById('colorPicker').addEventListener('input', (e) => {
         brushColor = e.target.value;
     });
+    document.getElementById('saveBtn').addEventListener('click', saveFinalImage);
 }
 
 function draw() {
@@ -61,6 +62,7 @@ function draw() {
         drawImageWithAlpha();
     }
     image(drawingLayer, 0, 0);
+    // Dibujo continuo sobre la imagen
     if (drawing && mouseY > 0 && mouseY < height) {
         if (isErasing) {
             drawingLayer.stroke(34);
@@ -74,6 +76,20 @@ function draw() {
             synth.triggerAttackRelease(freq, '8n');
         }
     }
+}
+
+function saveFinalImage() {
+    // Crear un gráfico temporal para combinar imagen y trazos
+    let finalG = createGraphics(width, height);
+    finalG.background(34);
+    if (imgLoaded && img) {
+        finalG.push();
+        finalG.tint(255, imgAlpha);
+        finalG.image(img, 0, 0, width, height);
+        finalG.pop();
+    }
+    finalG.image(drawingLayer, 0, 0);
+    save(finalG, 'dibujo.png');
 }
 
 function mousePressed() {
