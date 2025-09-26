@@ -1,5 +1,7 @@
+let showImage = true;
 // Variables globales
 let brushSize = 5;
+let eraserSize = 20;
 let isErasing = false;
 let synth;
 let drawing = false;
@@ -53,12 +55,20 @@ function setup() {
     document.getElementById('colorPicker').addEventListener('input', (e) => {
         brushColor = e.target.value;
     });
+    document.getElementById('eraserSize').addEventListener('input', (e) => {
+        eraserSize = parseInt(e.target.value);
+    });
     document.getElementById('saveBtn').addEventListener('click', saveFinalImage);
+    document.getElementById('toggleImgBtn').addEventListener('click', () => {
+        showImage = !showImage;
+        document.getElementById('eyeIcon').textContent = showImage ? '👁️' : '🙈';
+        redrawCanvasWithImage();
+    });
 }
 
 function draw() {
     background(34);
-    if (imgLoaded && img) {
+    if (imgLoaded && img && showImage) {
         drawImageWithAlpha();
     }
     image(drawingLayer, 0, 0);
@@ -66,10 +76,11 @@ function draw() {
     if (drawing && mouseY > 0 && mouseY < height) {
         if (isErasing) {
             drawingLayer.stroke(34);
+            drawingLayer.strokeWeight(eraserSize);
         } else {
             drawingLayer.stroke(brushColor);
+            drawingLayer.strokeWeight(brushSize);
         }
-        drawingLayer.strokeWeight(brushSize);
         drawingLayer.line(pmouseX, pmouseY, mouseX, mouseY);
         if (!isErasing) {
             let freq = map(mouseY, 0, height, 200, 800);
@@ -126,7 +137,7 @@ function drawImageWithAlpha() {
 
 function redrawCanvasWithImage() {
     background(34);
-    if (imgLoaded && img) {
+    if (imgLoaded && img && showImage) {
         drawImageWithAlpha();
     }
     image(drawingLayer, 0, 0);

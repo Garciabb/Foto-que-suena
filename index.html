@@ -18,8 +18,13 @@
     <input type="range" id="imgAlpha" min="0" max="255" value="180">
     <label for="colorPicker" class="image-label">Color lápiz:</label>
     <input type="color" id="colorPicker" value="#ffffff">
+    <label for="eraserSize" class="image-label">Ancho borrador:</label>
+    <input type="range" id="eraserSize" min="5" max="60" value="20">
     <button id="clearBtn">Limpiar</button>
     <button id="saveBtn">Guardar</button>
+    <button id="toggleImgBtn" title="Ocultar/Mostrar imagen" style="background: none; border: none; cursor: pointer; font-size: 1.5rem; vertical-align: middle;">
+        <span id="eyeIcon">👁️</span>
+    </button>
     </div>
     <div id="canvas-container"></div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
